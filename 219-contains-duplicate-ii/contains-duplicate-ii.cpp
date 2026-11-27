@@ -1,19 +1,22 @@
 class Solution {
 public:
     bool containsNearbyDuplicate(vector<int>& nums, int k) {
-        int n=nums.size();
-        unordered_map<int,vector<int>>mp;
-        for(int i=0;i<n;i++){
-            mp[nums[i]].push_back(i);
+        set<int>st;
+        int i=0;
+        for(i=0;i<k&&i<nums.size();i++){
+          if(st.find(nums[i])!=st.end()){
+            return true;
+          }
+          st.insert(nums[i]);
         }
-        for(auto it:mp){
-            vector<int>indices=it.second;
-            for(int i=1;i<indices.size();i++){
-            if(abs(indices[i]-indices[i-1])<=k){
-                return true;
-            }
+        while(i<nums.size()){
+            if(st.find(nums[i])!=st.end()){
+            return true;
         }
-        }
-   return false;
+         st.insert(nums[i]);
+         st.erase(nums[i-k]);//agar k three hua tho yahan curren i =3 hoga aur k 3 3-3 =0. phele elemnt remove.
+         i++;
+    }
+    return false;
     }
 };
