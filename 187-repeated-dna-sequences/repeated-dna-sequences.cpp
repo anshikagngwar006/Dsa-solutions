@@ -28,6 +28,7 @@ public:
         for(int i = k; i < s.length(); i++) {
 
             hash = ((hash << 2) | mp[s[i]]) & mask;// 2 bit hashing unique hoti hai islye isleye isme collison issue nhi aayega
+            // c me ek character 8 bit ka hota hai aur java me ek chacarter 16 bit ka
             
 
             if(st.find(hash) != st.end()) {
