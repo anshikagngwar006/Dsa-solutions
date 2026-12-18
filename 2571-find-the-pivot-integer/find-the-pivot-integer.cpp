@@ -1,14 +1,18 @@
 class Solution {
 public:
     int pivotInteger(int n) {
-        int sum=n*(n+1)/2;
-        int sum2=0;
         for(int i=1;i<=n;i++){
-           sum2=sum2+i;
-           if(sum2==sum){
-            return i;
-           }
-           sum=sum-i;
+            int ls=0;
+            int rs=0;
+            for(int j=1;j<=i;j++){
+                ls=ls+j;
+            }
+            for(int k=i;k<=n;k++){
+                rs=rs+k;
+            }
+            if(ls==rs){
+                return i;
+            }
         }
         return -1;
     }
