@@ -7,14 +7,13 @@ public:
         }
         for(int i=0;i<nums.size();i++){
             int curr=nums[i];
-            string ne;
+            int rev=0;
             while(curr>0){
                 int digit=curr%10;
-                ne.push_back(digit+'0');
+                rev=rev*10+digit;
                 curr=curr/10;
             }
-            int num = stoi(ne);
-            st.insert(num);
+            st.insert(rev);
         }
         return st.size();
     }
