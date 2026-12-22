@@ -1,18 +1,28 @@
 class Solution {
 public:
     int pivotInteger(int n) {
-        for(int i=1;i<=n;i++){
-            int ls=0;
-            int rs=0;
-            for(int j=1;j<=i;j++){
-                ls=ls+j;
+        int l=1;
+        int r=n;
+        int ls=l;
+        int rs=r;
+        if(n==1){
+            return n;
+
+        }
+        while(l<r){
+            if(ls<rs){
+                l++;
+                ls=ls+l;
             }
-            for(int k=i;k<=n;k++){
-                rs=rs+k;
+            else {
+                
+                r--;
+                rs=rs+r;
             }
-            if(ls==rs){
-                return i;
+            if(ls==rs&&l+1==r-1){
+                return l+1;
             }
+
         }
         return -1;
     }
